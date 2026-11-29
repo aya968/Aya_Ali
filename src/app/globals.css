@@ -3040,3 +3040,20 @@ summary:focus-visible {
 .certification-grid:focus-visible { outline:2px solid #20D5F5; outline-offset:4px; }
 .arrow-reverse { transform:rotate(180deg); }
 @media(max-width:520px){.certification-card{flex-basis:min(300px,calc(100vw - 48px));}.skill-filters{margin-inline:-2px;}}
+
+/* Ensure subdued labels and supporting copy meet AA contrast on the dark surfaces. */
+.fact-label,
+.skill-card-description,
+.skill-subgroup h4,
+.experience-period,
+.experience-company,
+.certification-bottom,
+.project-status,
+.project-note,
+.contact-detail-label,
+.contact-location,
+.footer-inner p,
+.back-to-top,
+.domain-card p,
+.capability-card p,
+.pipeline-step p { color: #B8C3BB; }

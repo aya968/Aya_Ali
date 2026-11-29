@@ -9,7 +9,6 @@ import {
   ArrowUpRight,
   BarChart3,
   Brain,
-  Check,
   Code2,
   Cpu,
   Database,
