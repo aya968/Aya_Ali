@@ -30,12 +30,9 @@ import SectionHeading from "@/components/SectionHeading";
 import VideoDemo from "@/components/VideoDemo";
 import { publicAssetPath } from "@/lib/public-asset-path";
 import {
-  capabilities,
   certifications,
-  domains,
   experience,
   faqs,
-  pipeline,
   profile,
   projects,
   skillGroups,
