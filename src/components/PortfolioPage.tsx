@@ -297,10 +297,11 @@ export default function PortfolioPage() {
               <div className="portrait-frame">
                 <div className="portrait-image-clip">
                   <Image
-                    alt="Aya Ali"
+                    alt="Portrait of Aya Ali, AI Engineer"
                     className="portrait-image"
                     fill
-                    sizes="(max-width: 760px) 300px, 380px"
+                    priority
+                    sizes="(max-width: 760px) 220px, 380px"
                     src={publicAssetPath(profile.photo)}
                     unoptimized
                   />

@@ -2935,24 +2935,24 @@ summary:focus-visible {
 @media (max-width: 760px) {
   .hero-section {
     min-height: initial;
-    padding: 94px 0 74px;
+    padding: 88px 0 72px;
   }
 
   .hero-content {
     grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
+    gap: 18px;
   }
 
   .hero-visual {
     grid-column: 1;
-    grid-row: 1;
-    width: min(68vw, 270px);
+    grid-row: 2;
+    width: min(42vw, 190px);
     margin: 0 auto;
   }
 
   .hero-copy {
     grid-column: 1;
-    grid-row: 2;
+    grid-row: 1;
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -2999,7 +2999,7 @@ summary:focus-visible {
   }
 
   .hero-visual {
-    width: min(62vw, 235px);
+    width: min(40vw, 170px);
   }
 
   .portrait-chip-bottom {
@@ -3017,11 +3017,14 @@ summary:focus-visible {
 
   .hero-actions {
     width: 100%;
-    gap: 9px;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .hero-actions .button {
-    min-height: 46px;
-    padding-inline: 13px;
+    min-height: 44px;
+    padding-inline: 12px;
+    flex: 0 1 auto;
   }
 }
