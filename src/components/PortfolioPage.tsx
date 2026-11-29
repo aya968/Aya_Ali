@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import {
@@ -22,13 +22,7 @@ import {
   Sparkles,
   Workflow,
 } from "lucide-react";
-import {
-  faDocker,
-  faGithub,
-  faGitAlt,
-  faLinkedin,
-  faPython,
-} from "@fortawesome/free-brands-svg-icons";
+import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { motion, useReducedMotion } from "framer-motion";
 import Navigation from "@/components/Navigation";
@@ -69,11 +63,7 @@ const skillCategoryIcons = {
   database: Database,
 };
 
-const skillBrandIcons = {
-  Python: faPython,
-  Docker: faDocker,
-  "Git & GitHub": faGitAlt,
-};
+
 
 function Reveal({
   children,
@@ -130,6 +120,7 @@ export default function PortfolioPage() {
   const reduceMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
   const [activeSkillFilter, setActiveSkillFilter] = useState("All");
+  const certificationScroller = useRef<HTMLDivElement>(null);
   const visibleSkillGroups = skillGroups.filter(
     (group) =>
       activeSkillFilter === "All" || group.category === activeSkillFilter,
@@ -364,7 +355,7 @@ export default function PortfolioPage() {
             <SectionHeading
               eyebrow="Selected work"
               title="Projects built around real problems."
-              description="A selection of AI engineering, generative AI, NLP, machine learning, and deep learning projects. Demo videos can be added to the local demos folder at any time."
+              description="A selection of AI engineering, generative AI, NLP, machine learning, and deep learning projects."
             />
           </Reveal>
           <div className="projects-grid">
@@ -516,27 +507,9 @@ export default function PortfolioPage() {
                         <div className="skill-subgroup" key={subgroup.title}>
                           <h4>{subgroup.title}</h4>
                           <div className="skill-list">
-                            {subgroup.items.map((skill) => {
-                              const brandIcon =
-                                skillBrandIcons[
-                                  skill as keyof typeof skillBrandIcons
-                                ];
-                              return (
-                                <span className="skill-pill" key={skill}>
-                                  <span
-                                    className="skill-pill-icon"
-                                    aria-hidden="true"
-                                  >
-                                    {brandIcon ? (
-                                      <FontAwesomeIcon icon={brandIcon} />
-                                    ) : (
-                                      skill.slice(0, 2).toUpperCase()
-                                    )}
-                                  </span>
-                                  {skill}
-                                </span>
-                              );
-                            })}
+                            {subgroup.items.map((skill) => (
+                              <span className="skill-pill" key={skill}>{skill}</span>
+                            ))}
                           </div>
                         </div>
                       ))}
@@ -546,87 +519,6 @@ export default function PortfolioPage() {
               })}
             </motion.div>
           </AnimatePresence>
-        </Section>
-
-        <Section id="domains" className="domains-section">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Areas of focus"
-              title="Specialized domains. Connected thinking."
-              description="Technical depth across applied AI disciplines and the systems that bring them together."
-            />
-          </Reveal>
-          <div className="domains-grid">
-            {domains.map((domain, index) => (
-              <Reveal className="domain-card" key={domain.number} delay={index * 0.07}>
-                <span className="domain-number">{domain.number}</span>
-                <h3>{domain.title}</h3>
-                <p>{domain.description}</p>
-                <span className="domain-tools">{domain.tools}</span>
-              </Reveal>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="capabilities" className="capabilities-section">
-          <Reveal>
-            <SectionHeading
-              eyebrow="What I bring"
-              title="Engineering that meets the use case."
-              description="A mix of modeling, systems thinking, and practical delivery."
-            />
-          </Reveal>
-          <div className="capabilities-grid">
-            {capabilities.map((capability, index) => (
-              <Reveal
-                className="capability-card"
-                key={capability.title}
-                delay={index * 0.05}
-              >
-                <span className="capability-icon" aria-hidden="true">
-                  {capability.icon}
-                </span>
-                <div>
-                  <h3>{capability.title}</h3>
-                  <p>{capability.description}</p>
-                </div>
-                <ArrowUpRight
-                  className="capability-arrow"
-                  size={17}
-                  aria-hidden="true"
-                />
-              </Reveal>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="pipeline" className="pipeline-section">
-          <Reveal>
-            <SectionHeading
-              eyebrow="How I work"
-              title="An intentional path from data to delivery."
-              description="A repeatable engineering workflow, adapted to the constraints and needs of each project."
-            />
-          </Reveal>
-          <div className="pipeline-grid">
-            {pipeline.map((step, index) => (
-              <Reveal
-                className="pipeline-step"
-                key={step.number}
-                delay={index * 0.08}
-              >
-                <div className="pipeline-step-top">
-                  <span>{step.number}</span>
-                  <span className="pipeline-step-label">{step.tools}</span>
-                </div>
-                <div className="pipeline-line">
-                  <span />
-                </div>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </Reveal>
-            ))}
-          </div>
         </Section>
 
         <Section id="experience" className="experience-section">
@@ -683,7 +575,15 @@ export default function PortfolioPage() {
               description="Credentials and training, with links to their provided verification or certificate pages."
             />
           </Reveal>
-          <div className="certification-grid">
+          <div className="certification-controls">
+            <button className="icon-button" type="button" aria-label="Scroll certifications left" onClick={() => certificationScroller.current?.scrollBy({ left: -320, behavior: "smooth" })}>
+              <ArrowRight className="arrow-reverse" size={17} aria-hidden="true" />
+            </button>
+            <button className="icon-button" type="button" aria-label="Scroll certifications right" onClick={() => certificationScroller.current?.scrollBy({ left: 320, behavior: "smooth" })}>
+              <ArrowRight size={17} aria-hidden="true" />
+            </button>
+          </div>
+          <div className="certification-grid" ref={certificationScroller} tabIndex={0} aria-label="Certificates">
             {certifications.map((certification, index) => (
               <Reveal
                 className="certification-card"
@@ -701,8 +601,8 @@ export default function PortfolioPage() {
                   <a
                     href={certification.url}
                     target="_blank"
-                    rel="noreferrer"
-                    aria-label={`View ${certification.name} credential`}
+                    rel="noopener noreferrer"
+                    aria-label={`View certificate: ${certification.name}`}
                   >
                     View credential <ArrowUpRight size={13} aria-hidden="true" />
                   </a>
