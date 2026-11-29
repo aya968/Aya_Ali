@@ -21,7 +21,16 @@ export const metadata: Metadata = {
     description:
       "Building intelligent AI systems that turn complex problems into practical solutions, with a focus on Generative AI, LLMs, RAG, and NLP.",
     type: "website",
+    images: [{ url: "/Aya_Ali/og-image.svg", width: 1200, height: 630, alt: "Aya Ali — AI Engineer" }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Aya Ali | AI Engineer",
+    description: "AI Engineering, Generative AI, LLMs, RAG, and NLP.",
+    images: ["/Aya_Ali/og-image.svg"],
+  },
+  icons: { apple: "/Aya_Ali/apple-touch-icon.svg" },
+  other: { "theme-color": "#172A27" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

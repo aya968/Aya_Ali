@@ -226,7 +226,7 @@ export default function PortfolioPage() {
                   className="button button-secondary"
                   href={profile.resume}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                 >
                   <Download size={16} aria-hidden="true" />
                   Download CV
@@ -245,7 +245,7 @@ export default function PortfolioPage() {
                 <a
                   href={profile.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="Aya Ali on GitHub"
                 >
                   <FontAwesomeIcon
@@ -259,7 +259,7 @@ export default function PortfolioPage() {
                 <a
                   href={profile.linkedin}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="Aya Ali on LinkedIn"
                 >
                   <FontAwesomeIcon
@@ -404,7 +404,7 @@ export default function PortfolioPage() {
                         href={repository.url}
                         key={repository.url}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                       >
                         <FontAwesomeIcon
                           className="brand-icon brand-icon-small"
@@ -420,7 +420,7 @@ export default function PortfolioPage() {
                         className="project-link"
                         href={profile.github}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                       >
                         <FontAwesomeIcon
                           className="brand-icon brand-icon-small"
@@ -674,7 +674,7 @@ export default function PortfolioPage() {
                     onClick={() => void copyEmail()}
                     aria-label={copied ? "Email address copied" : "Copy email address"}
                   >
-                    {copied ? <Check size={15} /> : <span>Copy</span>}
+                    {copied ? <span>Copied</span> : <span>Copy</span>}
                   </button>
                 </div>
               </div>
@@ -682,7 +682,7 @@ export default function PortfolioPage() {
                 className="contact-detail"
                 href={profile.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 <span className="contact-detail-label">LinkedIn</span>
                 <span className="contact-detail-value">
@@ -693,7 +693,7 @@ export default function PortfolioPage() {
                 className="contact-detail"
                 href={profile.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 <span className="contact-detail-label">GitHub</span>
                 <span className="contact-detail-value">
@@ -704,7 +704,7 @@ export default function PortfolioPage() {
                 className="contact-detail"
                 href={profile.kaggle}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 <span className="contact-detail-label">Kaggle</span>
                 <span className="contact-detail-value">

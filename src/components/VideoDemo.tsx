@@ -147,14 +147,7 @@ export default function VideoDemo({ title, src, embedUrl }: VideoDemoProps) {
         transition={{ duration: reduceMotion ? 0 : 0.25, ease: "easeOut" }}
       >
         {embedUrl ? (
-          <iframe
-            className="video-embed"
-            src={embedUrl}
-            title={`${title} video demo`}
-            loading="lazy"
-            allow="fullscreen"
-            allowFullScreen
-          />
+          <VideoPlaceholder />
         ) : shouldLoad && !unavailable && src ? (
           <video
             ref={videoRef}
@@ -186,17 +179,17 @@ export default function VideoDemo({ title, src, embedUrl }: VideoDemoProps) {
             <Play size={19} fill="currentColor" aria-hidden="true" />
           </button>
         )}
-        <button
-          className="video-expand-button"
-          type="button"
-          onClick={() => setModalOpen(true)}
-          aria-label={`Open ${title} demo in a larger player`}
-        >
-          <Expand size={15} aria-hidden="true" />
-          <span>Watch demo</span>
-        </button>
+        {embedUrl ? (
+          <a className="video-expand-button" href={embedUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${title} video in Google Drive`}>
+            <Expand size={15} aria-hidden="true" /><span>Open video</span>
+          </a>
+        ) : (
+          <button className="video-expand-button" type="button" onClick={() => setModalOpen(true)} aria-label={`Open ${title} demo in a larger player`}>
+            <Expand size={15} aria-hidden="true" /><span>Watch demo</span>
+          </button>
+        )}
       </motion.div>
-      {modalOpen && (
+      {modalOpen && !embedUrl && (
         <VideoDialog
           title={title}
           src={src}
