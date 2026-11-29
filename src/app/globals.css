@@ -3057,3 +3057,16 @@ summary:focus-visible {
 .domain-card p,
 .capability-card p,
 .pipeline-step p { color: #B8C3BB; }
+
+@media (max-width: 520px) {
+  .hero-actions { flex-wrap: nowrap; gap: 6px; }
+  .hero-actions .button {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    gap: 4px;
+    padding-inline: 6px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+}

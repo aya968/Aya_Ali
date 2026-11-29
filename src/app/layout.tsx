@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aya968.github.io/Aya_Ali/"),
   title: "Aya Ali | AI Engineer",
   description:
     "Aya Ali is an AI Engineer focused on AI Engineering, Generative AI, LLMs, RAG, and Natural Language Processing.",
