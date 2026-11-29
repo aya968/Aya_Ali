@@ -2,159 +2,93 @@
 
 import { useEffect, useRef } from "react";
 
-type Particle = {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  radius: number;
-};
+type Star = { x: number; y: number; radius: number; phase: number; speed: number; alpha: number };
 
 export default function ParticleNetwork() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-
   useEffect(() => {
     const canvas = canvasRef.current;
-    const parent = canvas?.parentElement;
+    const hero = canvas?.parentElement;
     const context = canvas?.getContext("2d");
-    if (!canvas || !parent || !context) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const pointer = { x: -1_000, y: -1_000, active: false };
-    let particles: Particle[] = [];
+    if (!canvas || !hero || !context) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let stars: Star[] = [];
     let width = 0;
     let height = 0;
     let frame = 0;
-    let previousTime = 0;
+    let visible = true;
+    let lastTime = 0;
 
     const draw = (time = 0) => {
-      const delta = Math.min((time - previousTime) / 16.67, 2);
-      previousTime = time;
+      const elapsed = Math.min((time - lastTime) / 1000, 0.05);
+      lastTime = time;
       context.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < particles.length; i += 1) {
-        const particle = particles[i];
-        if (!reducedMotion) {
-          particle.x += particle.vx * delta;
-          particle.y += particle.vy * delta;
-
-          if (particle.x < 0 || particle.x > width) particle.vx *= -1;
-          if (particle.y < 0 || particle.y > height) particle.vy *= -1;
-          particle.x = Math.max(0, Math.min(width, particle.x));
-          particle.y = Math.max(0, Math.min(height, particle.y));
-        }
-
-        if (pointer.active) {
-          const dx = particle.x - pointer.x;
-          const dy = particle.y - pointer.y;
-          const distance = Math.hypot(dx, dy);
-          const radius = 125;
-          if (distance > 0 && distance < radius) {
-            const force = (1 - distance / radius) * 0.65;
-            particle.x += (dx / distance) * force * delta;
-            particle.y += (dy / distance) * force * delta;
-          }
-        }
-
-        for (let j = i + 1; j < particles.length; j += 1) {
-          const other = particles[j];
-          const distance = Math.hypot(particle.x - other.x, particle.y - other.y);
-          if (distance < 135) {
-            context.beginPath();
-            context.moveTo(particle.x, particle.y);
-            context.lineTo(other.x, other.y);
-            context.strokeStyle = `rgba(201, 203, 192, ${(1 - distance / 135) * 0.14})`;
-            context.lineWidth = 0.7;
-            context.stroke();
-          }
-        }
-
+      for (const star of stars) {
+        if (!reduceMotion) star.phase += elapsed * star.speed;
+        const alpha = star.alpha * (reduceMotion ? 0.78 : 0.52 + Math.sin(star.phase) * 0.22);
+        context.save();
+        context.translate(star.x, star.y);
+        context.globalAlpha = alpha;
+        context.fillStyle = "#BDECF0";
+        context.shadowColor = "rgba(88, 210, 225, 0.48)";
+        context.shadowBlur = star.radius * 5;
         context.beginPath();
-        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-        context.fillStyle = "rgba(32, 213, 245, 0.72)";
-        context.shadowBlur = 9;
-        context.shadowColor = "rgba(32, 213, 245, 0.55)";
+        context.arc(0, 0, star.radius, 0, Math.PI * 2);
         context.fill();
-        context.shadowBlur = 0;
+        if (star.radius > 1.35) {
+          context.strokeStyle = "rgba(189, 236, 240, 0.55)";
+          context.lineWidth = 0.55;
+          context.beginPath();
+          context.moveTo(-star.radius * 2.1, 0);
+          context.lineTo(star.radius * 2.1, 0);
+          context.moveTo(0, -star.radius * 2.1);
+          context.lineTo(0, star.radius * 2.1);
+          context.stroke();
+        }
+        context.restore();
       }
-
-      if (!reducedMotion && !document.hidden) {
+      if (!reduceMotion && visible && !document.hidden) frame = window.requestAnimationFrame(draw);
+      else frame = 0;
+    };
+    const start = () => {
+      if (visible && !document.hidden && !reduceMotion && !frame) {
+        lastTime = 0;
         frame = window.requestAnimationFrame(draw);
       }
     };
-
     const resize = () => {
-      const bounds = parent.getBoundingClientRect();
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      const bounds = hero.getBoundingClientRect();
       width = bounds.width;
       height = bounds.height;
-      canvas.width = Math.round(width * pixelRatio);
-      canvas.height = Math.round(height * pixelRatio);
-      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-      const mobile = width < 760;
-      const target = Math.min(
-        mobile ? 42 : 82,
-        Math.max(mobile ? 24 : 38, Math.round((width * height) / 17000)),
-      );
-      particles = Array.from({ length: target }, () => {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 0.12 + Math.random() * 0.22;
-        return {
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          radius: 0.8 + Math.random() * 1.15,
-        };
-      });
-
-      if (reducedMotion) draw();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({ length: width < 760 ? 35 : 80 }, () => ({
+        x: Math.random() * width, y: Math.random() * height,
+        radius: 0.55 + Math.random() * 1.2, phase: Math.random() * Math.PI * 2,
+        speed: 1.2 + Math.random() * 1.4, alpha: 0.28 + Math.random() * 0.48,
+      }));
+      if (reduceMotion) draw(); else start();
     };
-
-    const updatePointer = (event: PointerEvent) => {
-      const bounds = canvas.getBoundingClientRect();
-      const x = event.clientX - bounds.left;
-      const y = event.clientY - bounds.top;
-      pointer.active = x >= 0 && x <= width && y >= 0 && y <= height;
-      pointer.x = x;
-      pointer.y = y;
-      if (reducedMotion) draw();
+    const onVisibility = () => {
+      if (document.hidden) { window.cancelAnimationFrame(frame); frame = 0; }
+      else start();
     };
-
-    const clearPointer = () => {
-      pointer.active = false;
-      if (reducedMotion) draw();
-    };
-
-    const onVisibilityChange = () => {
-      if (document.hidden) {
-        window.cancelAnimationFrame(frame);
-        frame = 0;
-      } else if (!reducedMotion && !frame) {
-        previousTime = 0;
-        frame = window.requestAnimationFrame(draw);
-      }
-    };
-
-    const observer = new ResizeObserver(resize);
-    observer.observe(parent);
-    window.addEventListener("pointermove", updatePointer, { passive: true });
-    window.addEventListener("pointerleave", clearPointer);
-    document.addEventListener("visibilitychange", onVisibilityChange);
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (!visible) { window.cancelAnimationFrame(frame); frame = 0; } else start();
+    }, { threshold: 0.01 });
+    const resizeObserver = new ResizeObserver(resize);
+    intersection.observe(hero);
+    resizeObserver.observe(hero);
+    document.addEventListener("visibilitychange", onVisibility);
     resize();
-    if (!reducedMotion) frame = window.requestAnimationFrame(draw);
-
     return () => {
-      observer.disconnect();
-      window.removeEventListener("pointermove", updatePointer);
-      window.removeEventListener("pointerleave", clearPointer);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
+      intersection.disconnect(); resizeObserver.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       window.cancelAnimationFrame(frame);
     };
   }, []);
-
   return <canvas aria-hidden="true" className="particle-network" ref={canvasRef} />;
 }
